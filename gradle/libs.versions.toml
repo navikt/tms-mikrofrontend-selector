@@ -5,7 +5,7 @@ graphql = "9.2.0"
 graphql = { id = "com.expediagroup.graphql", version.ref = "graphql" }
 
 [libraries]
-caffeine = { group = "com.github.ben-manes.caffeine", version = "3.2.3", name = "caffeine" }
+caffeine = { group = "com.github.ben-manes.caffeine", version = "3.3.1", name = "caffeine" }
 graphql-kotlinClient = { group = "com.expediagroup", version.ref = "graphql", name = "graphql-kotlin-client" }
 graphql-ktorKotlinClient = { group = "com.expediagroup", version.ref = "graphql", name = "graphql-kotlin-ktor-client" }
 jsonpathKt = {group="com.nfeld.jsonpathkt", version="2.0.1", name="jsonpathkt"}
