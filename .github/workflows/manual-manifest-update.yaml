@@ -26,7 +26,7 @@ jobs:
     if: ${{ inputs.cluster == 'dev-gcp' }}
     steps:
       - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.10'
       - id: 'auth'
@@ -72,7 +72,7 @@ jobs:
 #    if: ${{ github.event.client_payload.cluster == 'prod-gcp' }}
 #    steps:
 #      - uses: actions/checkout@v3
-#      - uses: actions/setup-python@v4
+#      - uses: actions/setup-python@v7
 #        with:
 #          python-version: '3.10'
 #      - id: 'auth'
