@@ -82,7 +82,7 @@ jobs:
       pull-requests: write
     steps:
       - name: 'Åpner PR for manuell behandling'
-        uses: actions/github-script@v6
+        uses: actions/github-script@v9
         with:
           script: |
             const { repo, owner } = context.repo;
