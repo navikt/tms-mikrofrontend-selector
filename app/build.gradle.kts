@@ -27,12 +27,13 @@ repositories {
 }
 
 dependencies {
-    implementation(libs.caffeine)
-    implementation(managed.bundles.database)
+    implementation(managed.caffeine)
     implementation(managed.kotliQuery)
     implementation(managed.kotlinLogging)
     implementation(managed.bundles.ktorServer)
     implementation(managed.ktor.serialization.jackson)
+    implementation(managed.flyway.core)
+    implementation(managed.flyway.postgres)
     implementation(managed.ktor.client.contentNegotiation)
     implementation(managed.logback.encoder)
     implementation(managed.tms.ktorTokenSupport.userToken.verification)
@@ -46,11 +47,13 @@ dependencies {
     implementation(managed.bundles.jackson)
     implementation(managed.jackson.yaml)
     implementation(managed.tms.kafka.application)
-    implementation(managed.prometheus.metric.core)
-    implementation(libs.jsonpathKt)
+    implementation(managed.prometheus.metricsCore)
+    implementation(managed.postgresql)
+    implementation(managed.hikariCp)
     implementation(libs.graphql.kotlinClient)
     implementation(libs.graphql.ktorKotlinClient)
-    implementation(libs.google.cloud.storage)
+    implementation(libs.google.cloudStorage)
+    implementation(libs.jsonpathKt)
 
     testImplementation(managed.bundles.junit)
     testImplementation(managed.junit.params)
@@ -81,17 +84,17 @@ tasks {
 
 
 // Generates graphql schemas for SAF
-val graphqlDownloadSafSdl by tasks.register("graphqlDownloadSafSdl", GraphQLDownloadSDLTask::class) {
+val graphqlDownloadSafSdl = tasks.register("graphqlDownloadSafSdl", GraphQLDownloadSDLTask::class) {
 
     outputFile.set(layout.buildDirectory.file("graphql/saf.graphql"))
     endpoint.set("https://navikt.github.io/safselvbetjening/schema.graphqls")
     timeoutConfig.set(TimeoutConfiguration(connect = 10_000, read = 30_000))
 }
 
-val generateSafClient by tasks.register("generateSafClient", GraphQLGenerateClientTask::class) {
+val generateSafClient = tasks.register("generateSafClient", GraphQLGenerateClientTask::class) {
 
     packageName.set("no.nav.dokument.saf.selvbetjening.generated.dto")
-    schemaFile.set(graphqlDownloadSafSdl.outputFile)
+    schemaFile.set(graphqlDownloadSafSdl.get().outputFile)
     // optional
     allowDeprecatedFields.set(true)
     queryFileDirectory.set(File("${project.projectDir.absolutePath}/src/main/resources/graphql/saf"))
@@ -100,16 +103,16 @@ val generateSafClient by tasks.register("generateSafClient", GraphQLGenerateClie
 }
 
 // Generates graphql schemas for PDL
-val graphqlDownloadPdlSdl by tasks.register("graphqlDownloadPdlSdl", GraphQLDownloadSDLTask::class) {
+val graphqlDownloadPdlSdl = tasks.register("graphqlDownloadPdlSdl", GraphQLDownloadSDLTask::class) {
     outputFile.set(layout.buildDirectory.file("graphql/pdl.graphql"))
     endpoint.set("https://navikt.github.io/pdl/pdl-api-sdl.graphqls")
     timeoutConfig.set(TimeoutConfiguration(connect = 10_000, read = 30_000))
 }
 
-val generatePdlClient by tasks.register("generatePdlClient", GraphQLGenerateClientTask::class) {
+val generatePdlClient = tasks.register("generatePdlClient", GraphQLGenerateClientTask::class) {
 
     packageName.set("no.nav.pdl.generated.dto")
-    schemaFile.set(graphqlDownloadPdlSdl.outputFile)
+    schemaFile.set(graphqlDownloadPdlSdl.get().outputFile)
     // optional
     allowDeprecatedFields.set(true)
     queryFileDirectory.set(File("${project.projectDir.absolutePath}/src/main/resources/graphql/pdl"))

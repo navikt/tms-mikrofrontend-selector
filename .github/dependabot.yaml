@@ -1,0 +1,57 @@
+version: 2
+
+registries:
+  nav-maven:
+    type: maven-repository
+    url: https://github-package-registry-mirror.gc.nav.no/cached/maven-release
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      time: "08:00"
+      timezone: "Europe/Oslo"
+    groups:
+      github:
+        patterns:
+          - "*"
+    cooldown:
+      default-days: 3
+    labels:
+      - github-actions
+      - tms-backend
+
+  - package-ecosystem: "gradle"
+    directory: "/"
+    registries:
+      - nav-maven
+    schedule:
+      interval: "weekly"
+      time: "08:00"
+      timezone: "Europe/Oslo"
+    groups:
+      min-side-catalog:
+        patterns:
+          - "no.nav.tms:tms-dependency-admin:*"
+      local-dependencies-minor:
+        patterns:
+          - "com.expediagroup:*"
+          - "com.google.cloud:*"
+          - "com.nfeld.jsonpathkt:*"
+        update-types:
+          - "minor"
+          - "patch"
+      local-dependencies-major:
+        patterns:
+          - "com.expediagroup:*"
+          - "com.google.cloud:*"
+          - "com.nfeld.jsonpathkt:*"
+        update-types:
+          - "major"
+      gradle-wrapper:
+        patterns:
+          - "gradle-wrapper"
+    labels:
+      - gradle-dependency
+      - tms-backend

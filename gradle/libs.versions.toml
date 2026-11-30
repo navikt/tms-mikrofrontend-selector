@@ -1,12 +1,13 @@
 [versions]
 graphql = "9.2.0"
+googleCloud = "2.75.0"
+jsonPath = "2.0.1"
 
 [plugins]
 graphql = { id = "com.expediagroup.graphql", version.ref = "graphql" }
 
 [libraries]
-caffeine = { group = "com.github.ben-manes.caffeine", version = "3.2.3", name = "caffeine" }
 graphql-kotlinClient = { group = "com.expediagroup", version.ref = "graphql", name = "graphql-kotlin-client" }
 graphql-ktorKotlinClient = { group = "com.expediagroup", version.ref = "graphql", name = "graphql-kotlin-ktor-client" }
-jsonpathKt = {group="com.nfeld.jsonpathkt", version="2.0.1", name="jsonpathkt"}
-google-cloud-storage = {group="com.google.cloud", version="2.75.0", name="google-cloud-storage"}
+google-cloudStorage = {group = "com.google.cloud", version.ref = "googleCloud", name = "google-cloud-storage"}
+jsonpathKt = {group = "com.nfeld.jsonpathkt", version.ref = "jsonPath", name = "jsonpathkt"}
