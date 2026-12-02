@@ -1,6 +1,6 @@
 [versions]
 graphql = "9.2.0"
-googleCloud = "2.75.0"
+googleCloud = "2.79.0"
 jsonPath = "2.0.1"
 
 [plugins]
